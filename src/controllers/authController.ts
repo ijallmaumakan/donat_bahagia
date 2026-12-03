@@ -141,7 +141,8 @@ export const login = async (req: Request, res: Response) => {
 
 export const getProfile = async (req: Request, res: Response) => {
     try {
-        const userId = req.headers['user-id'] || req.query.id;
+        const rawUserId = req.headers['user-id'] ?? req.query.id;
+        const userId = Array.isArray(rawUserId) ? String(rawUserId[0] ?? '') : rawUserId ? String(rawUserId) : '';
         if (!userId) {
             return res.status(400).json({ message: 'User ID dibutuhkan' });
         }

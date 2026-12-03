@@ -14,7 +14,7 @@ const app: Express = express();
 app.use(express.json());
 app.use(cors());
 
-const uploadDir = path.join(__dirname, '../uploads');
+const uploadDir = process.env.VERCEL ? '/tmp/uploads' : path.join(__dirname, '../uploads');
 if (!fs.existsSync(uploadDir)) {
     fs.mkdirSync(uploadDir, { recursive: true });
 }
@@ -52,6 +52,10 @@ app.get('/', (req: Request, res: Response) => {
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-    console.log(`Server Backend TypeScript Donat Bahagia aktif di port ${PORT}`);
-});
+if (!process.env.VERCEL) {
+    app.listen(PORT, () => {
+        console.log(`Server Backend TypeScript Donat Bahagia aktif di port ${PORT}`);
+    });
+}
+
+export default app;
